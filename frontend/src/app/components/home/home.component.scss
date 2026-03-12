@@ -1,0 +1,403 @@
+// HERO SECTION
+.hero {
+  background: #1a1208;
+  background-image:
+    radial-gradient(circle at 70% 50%, rgba(204,150,0,0.12) 0%, transparent 60%),
+    radial-gradient(circle at 20% 80%, rgba(204,150,0,0.06) 0%, transparent 40%);
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 80px 40px 100px;
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+}
+
+.hero-bg-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+  animation: float 8s ease-in-out infinite;
+
+  &.b1 { width: 120px; height: 120px; background: rgba(204,150,0,0.15); top: 10%; left: 10%; animation-delay: 0s; }
+  &.b2 { width: 80px; height: 80px; background: rgba(204,150,0,0.1); top: 60%; left: 5%; animation-delay: 2s; }
+  &.b3 { width: 160px; height: 160px; background: rgba(204,150,0,0.08); top: 20%; right: 15%; animation-delay: 1s; }
+  &.b4 { width: 60px; height: 60px; background: rgba(255,180,0,0.12); bottom: 20%; right: 30%; animation-delay: 3s; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 900px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-family: 'Bona Nova', serif;
+  font-weight: 700;
+  font-size: 52px;
+  color: white;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+
+  @media (max-width: 768px) { font-size: 32px; }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #CC9600 0%, #FF7700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-family: 'Bona Nova', serif;
+  font-size: 18px;
+  color: rgba(255,255,255,0.75);
+  max-width: 720px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+.search-bar {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: 1.5px solid #CC9600;
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 400px;
+
+  @media (max-width: 600px) { min-width: 280px; }
+
+  input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 14px 20px;
+    font-family: 'Bona Nova', serif;
+    font-size: 15px;
+    color: white;
+
+    &::placeholder { color: rgba(165,159,159,0.8); }
+  }
+
+  button {
+    background: #4b330b;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-family: 'Bona Nova', serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 0 8px 8px 0;
+
+    &:hover { background: #CC9600; color: #1a1208; }
+  }
+}
+
+.hero-book-visual {
+  margin-top: -40px;
+  opacity: 0.5;
+}
+
+.open-book-svg {
+  width: 300px;
+  filter: drop-shadow(0 0 30px rgba(204,150,0,0.3));
+  animation: bookFloat 6s ease-in-out infinite;
+}
+
+@keyframes bookFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+// BEST PICKS SECTION
+.best-picks {
+  padding: 80px 40px;
+  background: white;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Bona Nova', serif;
+  font-weight: 700;
+  font-size: 42px;
+  color: #1a1208;
+  text-align: center;
+  margin-bottom: 48px;
+  letter-spacing: 0.02em;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+
+  @media (max-width: 1024px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+
+.book-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.12);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(204,150,0,0.15);
+  }
+}
+
+.book-cover-wrap {
+  position: relative;
+  background: #f5f0e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  height: 220px;
+
+  .cart-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    background: #CC9600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+
+    &:hover { background: #4b330b; }
+  }
+}
+
+.book-cover {
+  height: 180px;
+  width: auto;
+  max-width: 130px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+}
+
+.book-info {
+  padding: 16px 18px 20px;
+}
+
+.book-title {
+  font-family: 'Bona Nova', serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: #1a1208;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.book-author {
+  font-family: 'Bona Nova', serif;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.book-price {
+  font-family: 'Bona Nova', serif;
+  font-size: 14px;
+  color: #4b330b;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.add-to-cart-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1.5px solid #CC9600;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-family: 'Bona Nova', serif;
+  font-size: 13px;
+  color: #1a1208;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  justify-content: center;
+
+  &:hover {
+    background: #CC9600;
+    color: white;
+  }
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 36px;
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.2);
+
+    &.active { background: #CC9600; }
+  }
+}
+
+// PROMO SECTION
+.promo-section {
+  background: #0f0a00;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding: 80px 80px 80px 60px;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    padding: 60px 40px;
+  }
+}
+
+.promo-image {
+  flex: 0 0 400px;
+
+  @media (max-width: 900px) { flex: none; width: 100%; }
+}
+
+.bookshelf-visual {
+  background: linear-gradient(135deg, #1a0f00 0%, #2d1a00 100%);
+  border-radius: 12px;
+  padding: 24px;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(204,150,0,0.2);
+
+  .shelf-label {
+    font-family: 'Bona Nova', serif;
+    font-size: 14px;
+    color: #CC9600;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+  }
+
+  .shelf-books {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 16px 0 8px;
+    border-bottom: 3px solid rgba(204,150,0,0.3);
+  }
+
+  .shelf-book {
+    width: 28px;
+    border-radius: 3px 3px 0 0;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.4);
+
+    &:nth-child(1) { height: 120px; }
+    &:nth-child(2) { height: 95px; }
+    &:nth-child(3) { height: 140px; }
+    &:nth-child(4) { height: 105px; }
+    &:nth-child(5) { height: 130px; }
+    &:nth-child(6) { height: 90px; }
+    &:nth-child(7) { height: 118px; }
+    &:nth-child(8) { height: 100px; }
+  }
+}
+
+.promo-content {
+  flex: 1;
+}
+
+.promo-title {
+  font-family: 'Bona Nova', serif;
+  font-weight: 700;
+  font-size: 42px;
+  color: white;
+  line-height: 1.3;
+  margin-bottom: 24px;
+
+  .gold { color: #CC9600; }
+}
+
+.promo-text {
+  font-family: 'Bona Nova', serif;
+  font-size: 17px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  text-align: justify;
+}
+
+.stats-row {
+  display: flex;
+  gap: 48px;
+  margin-bottom: 40px;
+
+  @media (max-width: 600px) { gap: 24px; flex-wrap: wrap; }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-family: 'Bona Nova', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #CA891D;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-family: 'Bona Nova', serif;
+  font-size: 13px;
+  color: rgba(202,137,29,0.8);
+}
+
+.explore-btn {
+  background: transparent;
+  border: 1.5px solid #CC9600;
+  border-radius: 10px;
+  padding: 12px 32px;
+  font-family: 'Bona Nova', serif;
+  font-size: 15px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover { background: #CC9600; color: #1a1208; }
+}

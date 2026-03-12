@@ -1,0 +1,226 @@
+<app-navbar></app-navbar>
+
+<div class="manage-page">
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <div class="header-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#CC9600">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="page-title">Manage Books</h1>
+          <p class="page-subtitle">{{ books.length }} books in the library</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="text" [(ngModel)]="searchQuery" (keyup)="applySearch()" placeholder="Search books..." />
+        </div>
+        <button class="add-btn" (click)="openAddForm()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          Add New Book
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-body">
+    <!-- ALERTS -->
+    <div class="alert success" *ngIf="successMessage">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#27ae60"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+      {{ successMessage }}
+    </div>
+    <div class="alert error" *ngIf="errorMessage && !showForm">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#e74c3c"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      {{ errorMessage }}
+    </div>
+
+    <!-- ADD / EDIT FORM -->
+    <div class="form-panel" *ngIf="showForm" id="form-top">
+      <div class="form-header">
+        <h2 class="form-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#CC9600">
+            <path *ngIf="!isEditMode" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            <path *ngIf="isEditMode" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+          </svg>
+          {{ isEditMode ? 'Edit Book' : 'Add New Book' }}
+        </h2>
+        <button class="close-btn" (click)="cancelForm()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg>
+        </button>
+      </div>
+
+      <div class="alert error form-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <form #bookForm="ngForm" (ngSubmit)="onSubmit(bookForm)" novalidate>
+        <div class="form-grid">
+          <!-- Title -->
+          <div class="form-group full-width">
+            <label for="title">Book Title <span class="required">*</span></label>
+            <input id="title" name="title" type="text" [(ngModel)]="currentBook.title"
+              required #titleCtrl="ngModel"
+              [class.invalid]="titleCtrl.invalid && titleCtrl.touched"
+              placeholder="Enter book title..." />
+            <span class="field-error" *ngIf="titleCtrl.invalid && titleCtrl.touched">Title is required</span>
+          </div>
+
+          <!-- Author -->
+          <div class="form-group">
+            <label for="author">Author <span class="required">*</span></label>
+            <input id="author" name="author" type="text" [(ngModel)]="currentBook.author"
+              required #authorCtrl="ngModel"
+              [class.invalid]="authorCtrl.invalid && authorCtrl.touched"
+              placeholder="Author name..." />
+            <span class="field-error" *ngIf="authorCtrl.invalid && authorCtrl.touched">Author is required</span>
+          </div>
+
+          <!-- ISBN -->
+          <div class="form-group">
+            <label for="isbn">ISBN <span class="required">*</span></label>
+            <input id="isbn" name="isbn" type="text" [(ngModel)]="currentBook.isbn"
+              required #isbnCtrl="ngModel"
+              [class.invalid]="isbnCtrl.invalid && isbnCtrl.touched"
+              placeholder="978-000-000-000-0" />
+            <span class="field-error" *ngIf="isbnCtrl.invalid && isbnCtrl.touched">ISBN is required</span>
+          </div>
+
+          <!-- Publication Date -->
+          <div class="form-group">
+            <label for="pubDate">Publication Date <span class="required">*</span></label>
+            <input id="pubDate" name="publicationDate" type="date" [(ngModel)]="currentBook.publicationDate"
+              required #pubDateCtrl="ngModel"
+              [class.invalid]="pubDateCtrl.invalid && pubDateCtrl.touched" />
+            <span class="field-error" *ngIf="pubDateCtrl.invalid && pubDateCtrl.touched">Date is required</span>
+          </div>
+
+          <!-- Genre -->
+          <div class="form-group">
+            <label for="genre">Genre</label>
+            <select id="genre" name="genre" [(ngModel)]="currentBook.genre">
+              <option *ngFor="let g of genres" [value]="g">{{ g }}</option>
+            </select>
+          </div>
+
+          <!-- Price -->
+          <div class="form-group">
+            <label for="price">Price (Rs.)</label>
+            <input id="price" name="price" type="number" [(ngModel)]="currentBook.price"
+              min="0" placeholder="e.g. 700" />
+          </div>
+
+          <!-- Availability -->
+          <div class="form-group full-width">
+            <label for="availability">Availability</label>
+            <input id="availability" name="availability" type="text" [(ngModel)]="currentBook.availability"
+              placeholder="e.g. Available across all branches" />
+          </div>
+
+          <!-- Cover URL -->
+          <div class="form-group full-width">
+            <label for="coverUrl">Cover Image URL</label>
+            <input id="coverUrl" name="coverUrl" type="url" [(ngModel)]="currentBook.coverUrl"
+              placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" (click)="cancelForm()">Cancel</button>
+          <button type="submit" class="submit-btn" [disabled]="saving">
+            <svg *ngIf="saving" class="spin-icon" width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 18a8 8 0 110-16 8 8 0 010 16z" opacity="0.3"/><path d="M12 2a10 10 0 0110 10h-2a8 8 0 00-8-8V2z" fill="white"/></svg>
+            <svg *ngIf="!saving" width="16" height="16" viewBox="0 0 24 24" fill="white">
+              <path *ngIf="!isEditMode" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              <path *ngIf="isEditMode" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+            </svg>
+            {{ saving ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Add Book') }}
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Loading books...</p>
+    </div>
+
+    <!-- BOOKS TABLE -->
+    <div class="books-table-wrap" *ngIf="!loading">
+      <div class="empty-state" *ngIf="filteredBooks.length === 0">
+        <svg width="72" height="72" viewBox="0 0 24 24" fill="rgba(204,150,0,0.2)">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        <h3>No books found</h3>
+        <p *ngIf="!searchQuery">Start by adding your first book to the library.</p>
+        <p *ngIf="searchQuery">No results for "{{ searchQuery }}".</p>
+        <button class="add-btn" (click)="openAddForm()" *ngIf="!searchQuery">Add First Book</button>
+      </div>
+
+      <table class="books-table" *ngIf="filteredBooks.length > 0">
+        <thead>
+          <tr>
+            <th class="th-cover">Cover</th>
+            <th>Title & Author</th>
+            <th>ISBN</th>
+            <th>Date</th>
+            <th>Genre</th>
+            <th>Price</th>
+            <th>Availability</th>
+            <th class="th-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let book of filteredBooks" class="book-row">
+            <td class="td-cover">
+              <img
+                [src]="book.coverUrl || 'https://via.placeholder.com/44x60/2d1b00/CC9600?text=Book'"
+                [alt]="book.title"
+                class="table-cover"
+                (error)="$any($event.target).src='https://via.placeholder.com/44x60/2d1b00/CC9600?text=Book'" />
+            </td>
+            <td>
+              <p class="row-title">{{ book.title }}</p>
+              <p class="row-author">{{ book.author }}</p>
+            </td>
+            <td class="td-mono">{{ book.isbn }}</td>
+            <td class="td-date">{{ book.publicationDate | date:'MMM d, y' }}</td>
+            <td>
+              <span class="genre-chip">{{ book.genre || '—' }}</span>
+            </td>
+            <td class="td-price">{{ book.price ? 'Rs. ' + book.price + '/=' : '—' }}</td>
+            <td class="td-avail">{{ book.availability || '—' }}</td>
+            <td class="td-actions">
+              <!-- Delete Confirm Inline -->
+              <div class="delete-confirm" *ngIf="deleteConfirmId === book.id">
+                <span class="confirm-text">Delete?</span>
+                <button class="confirm-yes" (click)="deleteBook(book.id!)">Yes</button>
+                <button class="confirm-no" (click)="cancelDelete()">No</button>
+              </div>
+              <div class="action-btns" *ngIf="deleteConfirmId !== book.id">
+                <button class="edit-btn" title="Edit" (click)="openEditForm(book)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                  Edit
+                </button>
+                <button class="delete-btn" title="Delete" (click)="confirmDelete(book.id!)">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="table-footer" *ngIf="filteredBooks.length > 0">
+        <span>Showing {{ filteredBooks.length }} of {{ books.length }} books</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

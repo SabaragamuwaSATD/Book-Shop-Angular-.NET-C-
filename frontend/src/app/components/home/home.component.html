@@ -1,0 +1,107 @@
+<app-navbar></app-navbar>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-bg-decoration">
+    <div class="bokeh b1"></div>
+    <div class="bokeh b2"></div>
+    <div class="bokeh b3"></div>
+    <div class="bokeh b4"></div>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">The Book Lover's<br><span class="gradient-text">Dreamland Awaits!</span></h1>
+    <p class="hero-subtitle">Welcome to the ultimate book lover's paradise! Join our community and contribute to the ever-evolving library of stories, where every book has a chance to inspire someone new.</p>
+    <div class="search-bar">
+      <input type="text" [(ngModel)]="searchQuery" placeholder="Search a Book..." (keyup.enter)="onSearch()" />
+      <button (click)="onSearch()">Search</button>
+    </div>
+  </div>
+  <div class="hero-book-visual">
+    <div class="book-3d">
+      <svg viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="open-book-svg">
+        <path d="M150 20 C120 20, 20 40, 20 100 C20 160, 120 200, 150 200" fill="none" stroke="rgba(204,150,0,0.6)" stroke-width="2"/>
+        <path d="M150 20 C180 20, 280 40, 280 100 C280 160, 180 200, 150 200" fill="none" stroke="rgba(204,150,0,0.6)" stroke-width="2"/>
+        <path d="M20 100 L150 85 L280 100 L150 115 Z" fill="rgba(204,150,0,0.1)"/>
+        <line x1="150" y1="20" x2="150" y2="200" stroke="rgba(204,150,0,0.8)" stroke-width="3"/>
+        <!-- Book pages -->
+        <path d="M35 60 C80 45, 140 38, 148 40 L148 185 C140 183, 80 185, 35 170 Z" fill="rgba(255,245,210,0.08)" stroke="rgba(204,150,0,0.3)" stroke-width="1"/>
+        <path d="M265 60 C220 45, 160 38, 152 40 L152 185 C160 183, 220 185, 265 170 Z" fill="rgba(255,245,210,0.08)" stroke="rgba(204,150,0,0.3)" stroke-width="1"/>
+        <!-- Lines on pages -->
+        <line x1="55" y1="80" x2="140" y2="68" stroke="rgba(204,150,0,0.2)" stroke-width="1"/>
+        <line x1="55" y1="95" x2="140" y2="84" stroke="rgba(204,150,0,0.2)" stroke-width="1"/>
+        <line x1="55" y1="110" x2="140" y2="100" stroke="rgba(204,150,0,0.2)" stroke-width="1"/>
+        <line x1="55" y1="125" x2="140" y2="116" stroke="rgba(204,150,0,0.2)" stroke-width="1"/>
+        <line x1="160" y1="68" x2="245" y2="80" stroke="rgba(204,150,0,0.2)" stroke-width="1"/>
+        <line x1="160" y1="84" x2="245" y2="95" stroke="rgba(204,150,0,0.2)" stroke-width="1"/>
+        <line x1="160" y1="100" x2="245" y2="110" stroke="rgba(204,150,0,0.2)" stroke-width="1"/>
+        <line x1="160" y1="116" x2="245" y2="125" stroke="rgba(204,150,0,0.2)" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- BEST PICKS SECTION -->
+<section class="best-picks">
+  <h2 class="section-title">Our Best Picks</h2>
+  <div class="books-grid">
+    <div class="book-card" *ngFor="let book of featuredBooks">
+      <div class="book-cover-wrap">
+        <img [src]="book.coverUrl || 'https://via.placeholder.com/145x210/2d1b00/CC9600?text=Book'" [alt]="book.title" class="book-cover" />
+        <button class="cart-btn" title="Add to Cart">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+        </button>
+      </div>
+      <div class="book-info">
+        <h3 class="book-title">{{ book.title }}</h3>
+        <p class="book-author">{{ book.author }}</p>
+        <p class="book-price" *ngIf="book.price">Rs. {{ book.price }}/=</p>
+        <button class="add-to-cart-btn" routerLink="/shop">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 001.96-1.59l1.54-7.4H5.12"/>
+          </svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="carousel-dots">
+    <span class="dot"></span>
+    <span class="dot active"></span>
+    <span class="dot"></span>
+  </div>
+</section>
+
+<!-- PROMO SECTION -->
+<section class="promo-section">
+  <div class="promo-image">
+    <div class="bookshelf-visual">
+      <div class="shelf-label">FIND MAGIC WITHIN THE PAGES</div>
+      <div class="shelf-books">
+        <div class="shelf-book" *ngFor="let c of [1,2,3,4,5,6,7,8]" [style.background]="getBookColor(c)"></div>
+      </div>
+    </div>
+  </div>
+  <div class="promo-content">
+    <h2 class="promo-title">Your favourite <span class="gold">Reads</span><br><span class="gold">Are Here!</span></h2>
+    <p class="promo-text">Buy your favorite books online with ease! Enjoy exclusive offers and discounts on selected titles. Dive into our collection and find special deals that make reading more affordable. Shop now and unlock more savings with every purchase!</p>
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-number">800+</span>
+        <span class="stat-label">Book Listing</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">1K+</span>
+        <span class="stat-label">Registered Members</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">Branch Count</span>
+      </div>
+    </div>
+    <button class="explore-btn" routerLink="/shop">Explore More</button>
+  </div>
+</section>
+
+<app-footer></app-footer>
